@@ -1,0 +1,47 @@
+class IsraeliteKing:
+    def __init__(self, name):
+        self.name = name
+        self.is_on_throne = True
+        self.is_alive = True
+        self.heart_lifted_above_brothers = False
+        self.turned_from_commandment = False
+        self.days_in_kingdom = 0
+
+    def begin_reign(self):
+        # Verse 18: Initialization and local storage
+        # "he shall write for himself a copy of this law... in the presence of the priests"
+        law_scroll = self.write_copy(witnessed_by="Levitical Priests")
+
+        # Verse 19: The Execution Loop
+        # "it shall be with him, and he shall read it all the days of his life"
+        while self.is_alive:
+            self.read(law_scroll)
+            
+            # Logic: Input leads to state changes
+            fears_yahweh = self.learn_fear_of_god()
+            observes_statutes = self.carefully_observe_words()
+
+            # Verse 20: Boolean Logic / Guardrails
+            # "that his heart may not be lifted up... that he may not turn aside"
+            if fears_yahweh and observes_statutes:
+                self.heart_lifted_above_brothers = False
+                self.turned_from_commandment = False
+            else:
+                # If conditions aren't met, the logic for 'prolonging' fails
+                self.turned_from_commandment = True
+
+            # The Conditional Result
+            # "so that he may prolong his days... he and his sons"
+            if not self.heart_lifted_above_brothers and not self.turned_from_commandment:
+                self.prolong_days()
+            else:
+                self.end_dynasty()
+                break
+
+    def prolong_days(self):
+        self.days_in_kingdom += 1
+        return "Succession active for king and sons."
+
+    def end_dynasty(self):
+        self.is_on_throne = False
+        return "Kingdom stability compromised."
